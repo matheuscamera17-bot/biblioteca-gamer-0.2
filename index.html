@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Minha Biblioteca Gamer - Multiplataforma</title>
+    <!-- Meta Tags Nativas iOS & Android PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Biblioteca Gamer">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#070b14">
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+    <link id="pwaManifestLink" rel="manifest" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS NATIVO COMPLETO EMBUTIDO: GARANTE FUNCIONAMENTO 100% NO IPHONE (APP ARQUIVOS / QUICKLOOK / OFFLINE) SEM DEPENDER DO TAILWIND CDN */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            touch-action: pan-y pinch-zoom;
+            -webkit-overflow-scrolling: touch;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #070b14;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            overscroll-behavior-y: auto;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(92px + env(safe-area-inset-bottom));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        svg { width: 18px; height: 18px; flex-shrink: 0; }
+        button, a, input, select, label {
+            touch-action: manipulation;
+            font-family: inherit;
+        }
+        button { cursor: pointer; }
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .block { display: block; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-5 > * + * { margin-top: 1.25rem; }
+        .w-full { width: 100%; }
+        .w-5 { width: 1.25rem; }
+        .h-5 { height: 1.25rem; }
+        .w-9 { width: 2.25rem; }
+        .h-9 { height: 2.25rem; }
+        .w-10 { width: 2.5rem; }
+        .h-10 { height: 2.5rem; }
+        .w-11 { width: 2.75rem; }
+        .h-11 { height: 2.75rem; }
+        .w-12 { width: 3rem; }
+        .h-12 { height: 3rem; }
+        .w-14 { width: 3.5rem; }
+        .h-14 { height: 3.5rem; }
+        .h-20 { height: 5rem; }
+        .w-16 { width: 4rem; }
+        .h-16 { height: 4rem; }
+        .min-w-0 { min-width: 0; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-lg { max-width: 32rem; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-7xl { max-width: 80rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .-mt-4 { margin-top: -1rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .ml-1 { margin-left: 0.25rem; }
+        .p-1 { padding: 0.25rem; }
+        .p-1\.5 { padding: 0.375rem; }
+        .p-2 { padding: 0.5rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pl-10 { padding-left: 2.5rem; }
+        .pr-10 { padding-right: 2.5rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-1\.5 { padding-top: 0.375rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-1 { padding-bottom: 0.25rem; }
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .text-\[9px\] { font-size: 9px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-\[15px\] { font-size: 15px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .uppercase { text-transform: uppercase; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .text-white { color: #ffffff; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-950 { color: #020617; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-emerald-400 { color: #34d399; }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-yellow-400 { color: #facc15; }
+        .text-sky-300 { color: #7dd3fc; }
+        .text-sky-400 { color: #38bdf8; }
+        .text-purple-400 { color: #c084fc; }
+        .text-rose-300 { color: #fda4af; }
+        .text-rose-400 { color: #fb7185; }
+        .text-blue-300 { color: #93c5fd; }
+        .text-orange-300 { color: #fdba74; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+        .bg-slate-950 { background-color: #020617; }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+        .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.2); }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+        .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+        .bg-amber-500\/90 { background-color: rgba(245, 158, 11, 0.9); }
+        .bg-sky-500\/20 { background-color: rgba(14, 165, 233, 0.2); }
+        .bg-rose-600 { background-color: #e11d48; }
+        .bg-blue-600 { background-color: #2563eb; }
+        .bg-black\/80 { background-color: rgba(0, 0, 0, 0.82); }
+        .bg-gradient-to-br { background-image: linear-gradient(135deg, #3b82f6, #6366f1, #9333ea); }
+        .bg-gradient-to-r { background-image: linear-gradient(90deg, rgba(30, 27, 75, 0.9), #0f172a, rgba(59, 7, 100, 0.7)); }
+        .border { border-width: 1px; border-style: solid; border-color: rgba(255,255,255,0.12); }
+        .border-t { border-top-width: 1px; border-top-style: solid; }
+        .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+        .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+        .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+        .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-indigo-500 { border-color: #6366f1; }
+        .border-indigo-400\/30 { border-color: rgba(129, 140, 248, 0.3); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.5); }
+        .border-amber-500\/50 { border-color: rgba(245, 158, 11, 0.5); }
+        .border-sky-500\/50 { border-color: rgba(14, 165, 233, 0.5); }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .sticky { position: sticky; }
+        .fixed { position: fixed; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .inset-x-0 { left: 0; right: 0; }
+        .inset-x-2 { left: 0.5rem; right: 0.5rem; }
+        .inset-x-2\.5 { left: 0.625rem; right: 0.625rem; }
+        .top-0 { top: 0; }
+        .top-2 { top: 0.5rem; }
+        .top-16 { top: 4rem; }
+        .top-1\/2 { top: 50%; }
+        .-translate-y-1\/2 { transform: translateY(-50%); }
+        .left-3\.5 { left: 0.875rem; }
+        .right-3 { right: 0.75rem; }
+        .bottom-0 { bottom: 0; }
+        .bottom-2 { bottom: 0.5rem; }
+        .z-30 { z-index: 30; }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-auto { overflow-x: auto; }
+        .overflow-y-auto { overflow-y: auto; }
+        .aspect-\[2\/3\] { aspect-ratio: 2 / 3; }
+        .object-cover { object-fit: cover; }
+        .pointer-events-none { pointer-events: none; }
+        .opacity-0 { opacity: 0; }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75); }
+        input, select {
+            background-color: #020617;
+            color: #ffffff;
+            border: 1px solid #1e293b;
+            border-radius: 0.75rem;
+            outline: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            touch-action: pan-x pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; }
+            .md\:hidden { display: none !important; }
+            .md\:inline-flex { display: inline-flex !important; }
+            .md\:flex-row { flex-direction: row; }
+            .md\:w-auto { width: auto; }
+        }
+        @media (min-width: 640px) {
+            .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:rounded-2xl { border-radius: 1rem; }
+            .sm\:p-4 { padding: 1rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:inline { display: inline; }
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        }
+        @media (max-width: 767px) {
+            input, select, textarea { font-size: 16px !important; }
+            .modal-sheet-mobile {
+                padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important;
+                max-height: 88dvh !important;
+            }
+        }
+        .adaptive-header {
+            background: rgba(7, 11, 20, 0.92);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+        }
+        .ios-glass {
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+        }
+        .ios-press:active { transform: scale(0.96); }
+        .game-card {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .cover-gradient {
+            background: linear-gradient(to top, rgba(7, 11, 20, 0.96) 0%, rgba(7, 11, 20, 0.38) 45%, rgba(7, 11, 20, 0.15) 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header Adaptativo (iOS / Android / PC) -->
+    <header class="adaptive-header border-b border-white/10 sticky top-0 z-30 transition-colors">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-4">
+            <div class="flex items-center justify-between gap-2">
+                <!-- Brand -->
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <div id="brandIconBox" class="w-9 h-9 sm:w-11 sm:h-11 rounded-[14px] bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/25 shrink-0">
+                        <i data-lucide="gamepad-2" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="text-[15px] sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent truncate">
+                                Biblioteca Gamer
+                            </h1>
+                            <span id="osPlatformBadge" class="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 shrink-0">
+                                Multi-OS
+                            </span>
+                        </div>
+                        <p id="headerUserSubtitle" class="text-[11px] sm:text-sm text-slate-400 truncate">
+                            Crie sua conta e adicione seus jogos
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button onclick="openAccountModal()" id="accountHeaderBtn" class="ios-press inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 text-slate-100 border border-white/15 text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="Minha Conta">
+                        <span id="headerAccountAvatar" class="w-5 h-5 rounded-full bg-indigo-500/30 text-indigo-300 flex items-center justify-center text-[11px] font-extrabold shrink-0">
+                            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <span id="headerAccountName" class="max-w-[74px] sm:max-w-[140px] truncate">Conta</span>
+                    </button>
+                    <button onclick="openAddModal()" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/25 cursor-pointer" title="Atalho no PC: tecla N">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Adicionar Jogo</span>
+                        <kbd class="hidden lg:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded bg-indigo-800/80 text-indigo-200 border border-indigo-400/30">N</kbd>
+                    </button>
+                    <button onclick="openInstallAppModal()" id="installAppBtn" class="ios-press inline-flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-full bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/35 text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="Instalar Aplicativo">
+                        <i id="installAppBtnIcon" data-lucide="download" class="w-4 h-4"></i>
+                        <span id="installAppBtnLabel" class="hidden sm:inline text-xs">Instalar App</span>
+                    </button>
+                    <button onclick="openBackupModal()" class="ios-press inline-flex items-center justify-center gap-2 p-2 sm:px-3 sm:py-2 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 text-sm font-medium border border-white/15 transition-all cursor-pointer" title="Backup e Restauração">
+                        <i data-lucide="database" class="w-4 h-4 text-slate-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
+
+        <!-- Banner de Boas-vindas / Conta -->
+        <div id="accountWelcomeBanner" class="rounded-2xl bg-gradient-to-r from-indigo-950/90 via-slate-900 to-purple-950/70 border border-indigo-500/30 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
+                    <i data-lucide="user-plus" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-white">Sua biblioteca pessoal está pronta</p>
+                    <p class="text-xs text-slate-300">Crie uma conta para salvar seu progresso por perfil e organizar seus jogos no PC, PlayStation, Xbox, Switch 1 ou Switch 2.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openAccountModal('register')" class="ios-press px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all cursor-pointer">
+                    Criar Conta
+                </button>
+                <button onclick="openAddModal()" class="ios-press px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 text-xs font-semibold transition-all cursor-pointer">
+                    + Adicionar Jogo
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+            <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-400">
+                    <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Total</span>
+                    <i data-lucide="library" class="w-4 h-4 text-indigo-400"></i>
+                </div>
+                <div class="mt-2">
+                    <span id="statTotal" class="text-xl sm:text-2xl font-extrabold text-white">0</span>
+                    <span class="text-xs text-slate-400 ml-1">jogos</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-400">
+                    <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Jogando</span>
+                    <i data-lucide="play" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+                <div class="mt-2">
+                    <span id="statPlaying" class="text-xl sm:text-2xl font-extrabold text-emerald-400">0</span>
+                    <span class="text-xs text-slate-400 ml-1">ativos</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-400">
+                    <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Quero Jogar</span>
+                    <i data-lucide="bookmark" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <div class="mt-2">
+                    <span id="statWant" class="text-xl sm:text-2xl font-extrabold text-amber-400">0</span>
+                    <span class="text-xs text-slate-400 ml-1">na fila</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-400">
+                    <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Zerados</span>
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
+                </div>
+                <div class="mt-2">
+                    <span id="statPlayed" class="text-xl sm:text-2xl font-extrabold text-sky-400">0</span>
+                    <span class="text-xs text-slate-400 ml-1">concluídos</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-400">
+                    <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Média Nota</span>
+                    <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+                </div>
+                <div class="mt-2">
+                    <span id="statAvgRating" class="text-xl sm:text-2xl font-extrabold text-yellow-400">—</span>
+                    <span class="text-xs text-slate-400 ml-1">/ 10</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-400">
+                    <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Horas Fila</span>
+                    <i data-lucide="clock" class="w-4 h-4 text-purple-400"></i>
+                </div>
+                <div class="mt-2">
+                    <span id="statBacklogHours" class="text-xl sm:text-2xl font-extrabold text-purple-400">0h</span>
+                    <span class="text-xs text-slate-400 ml-1">estimadas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <section class="space-y-3">
+            <div class="flex flex-col md:flex-row gap-2.5">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        oninput="renderGames()"
+                        placeholder="Filtrar jogos na minha biblioteca..."
+                        class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-900 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
+                    >
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Sort Select -->
+                <div class="flex items-center gap-2">
+                    <select id="sortSelect" onchange="renderGames()" class="w-full md:w-auto px-3.5 py-2.5 rounded-2xl bg-slate-900 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                        <option value="recent">Mais recentes</option>
+                        <option value="name_asc">Nome (A - Z)</option>
+                        <option value="rating_desc">Maior Nota</option>
+                        <option value="hours_asc">Menor Duração</option>
+                        <option value="hours_desc">Maior Duração</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Status Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="setStatusFilter('all')" data-status="all" class="status-pill ios-press px-3.5 py-2 rounded-full text-xs font-bold bg-indigo-600 text-white border border-indigo-500 shrink-0 cursor-pointer">
+                    Todos (<span id="pillAllCount">0</span>)
+                </button>
+                <button onclick="setStatusFilter('playing')" data-status="playing" class="status-pill ios-press px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    🎮 Jogando (<span id="pillPlayingCount">0</span>)
+                </button>
+                <button onclick="setStatusFilter('want')" data-status="want" class="status-pill ios-press px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    📌 Quero Jogar (<span id="pillWantCount">0</span>)
+                </button>
+                <button onclick="setStatusFilter('played')" data-status="played" class="status-pill ios-press px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    ✅ Joguei (<span id="pillPlayedCount">0</span>)
+                </button>
+            </div>
+
+            <!-- Platform Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="setPlatformFilter('all')" data-platform="all" class="platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25 shrink-0 cursor-pointer">
+                    Todas Plataformas
+                </button>
+                <button onclick="setPlatformFilter('PC')" data-platform="PC" class="platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    🖥️ PC (<span id="platCountPC">0</span>)
+                </button>
+                <button onclick="setPlatformFilter('PlayStation')" data-platform="PlayStation" class="platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    🔵 PlayStation (<span id="platCountPS">0</span>)
+                </button>
+                <button onclick="setPlatformFilter('Xbox')" data-platform="Xbox" class="platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    🟢 Xbox (<span id="platCountXbox">0</span>)
+                </button>
+                <button onclick="setPlatformFilter('Switch 1')" data-platform="Switch 1" class="platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    🔴 Switch 1 (<span id="platCountSwitch1">0</span>)
+                </button>
+                <button onclick="setPlatformFilter('Switch 2')" data-platform="Switch 2" class="platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer">
+                    🔥 Switch 2 (<span id="platCountSwitch2">0</span>)
+                </button>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <section id="emptyState" class="hidden py-12 px-4 text-center bg-slate-900/60 border border-white/10 rounded-3xl space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mx-auto text-indigo-400">
+                <i data-lucide="gamepad-2" class="w-8 h-8"></i>
+            </div>
+            <div class="max-w-md mx-auto space-y-1.5">
+                <h3 id="emptyStateTitle" class="text-lg font-bold text-white">Sua biblioteca está vazia</h3>
+                <p id="emptyStateDesc" class="text-sm text-slate-400">
+                    Pesquise pelo nome de qualquer jogo para puxar a capa oficial e a média de horas automaticamente.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button onclick="openAddModal()" class="ios-press inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 cursor-pointer">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Adicionar Meu Primeiro Jogo</span>
+                </button>
+                <button id="resetFiltersEmptyBtn" onclick="resetAllFilters()" class="hidden ios-press inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 text-sm font-semibold border border-white/15 cursor-pointer">
+                    Limpar Filtros
+                </button>
+            </div>
+        </section>
+
+        <!-- Games Grid -->
+        <section id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-5">
+            <!-- Cards renderizados via JS -->
+        </section>
+    </main>
+
+    <!-- Barra de Navegação Inferior Mobile (iOS / Android) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 ios-glass border-t border-white/10 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))]">
+        <div class="grid grid-cols-5 items-center max-w-md mx-auto">
+            <button onclick="setStatusFilter('all')" data-mobile-status="all" class="mobile-nav-btn flex flex-col items-center justify-center py-1 text-indigo-400 cursor-pointer">
+                <i data-lucide="library" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Todos</span>
+            </button>
+            <button onclick="setStatusFilter('playing')" data-mobile-status="playing" class="mobile-nav-btn flex flex-col items-center justify-center py-1 text-slate-400 cursor-pointer">
+                <i data-lucide="play" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Jogando</span>
+            </button>
+            <button onclick="openAddModal()" class="ios-press flex flex-col items-center justify-center -mt-4 cursor-pointer">
+                <span class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-600/40 border-2 border-slate-950">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </span>
+                <span class="text-[10px] font-bold text-indigo-300 mt-0.5">Adicionar</span>
+            </button>
+            <button onclick="setStatusFilter('want')" data-mobile-status="want" class="mobile-nav-btn flex flex-col items-center justify-center py-1 text-slate-400 cursor-pointer">
+                <i data-lucide="bookmark" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Quero</span>
+            </button>
+            <button onclick="setStatusFilter('played')" data-mobile-status="played" class="mobile-nav-btn flex flex-col items-center justify-center py-1 text-slate-400 cursor-pointer">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Joguei</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-16 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+        <div class="bg-slate-900/95 backdrop-blur-md border border-indigo-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+            <span id="toastMessage">Ação concluída!</span>
+        </div>
+    </div>
+
+    <!-- Modal: Criar Conta / Entrar / Perfil -->
+    <div id="accountModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-sheet-mobile bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-5 overflow-y-auto">
+            <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="user-circle-2" class="w-5 h-5 text-indigo-400"></i>
+                    <span>Minha Conta Gamer</span>
+                </h3>
+                <button onclick="closeAccountModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Active User Card -->
+            <div id="activeAccountPanel" class="hidden p-4 rounded-2xl bg-indigo-950/50 border border-indigo-500/30 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="modalAccountAvatar" class="w-11 h-11 rounded-full bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shrink-0">G</div>
+                        <div class="min-w-0">
+                            <p id="modalAccountDisplayName" class="text-sm font-bold text-white truncate">Jogador</p>
+                            <p id="modalAccountUsername" class="text-xs text-indigo-300 truncate">@jogador</p>
+                        </div>
+                    </div>
+                    <button onclick="logoutAccount()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold cursor-pointer">
+                        Sair
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs Criar Conta / Entrar -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800">
+                <button type="button" id="tabRegisterBtn" onclick="switchAccountTab('register')" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">
+                    Criar Conta
+                </button>
+                <button type="button" id="tabLoginBtn" onclick="switchAccountTab('login')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                    Entrar / Trocar
+                </button>
+            </div>
+
+            <!-- Register Form -->
+            <form id="registerAccountForm" onsubmit="handleRegisterAccount(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nome / Gamertag *</label>
+                    <input type="text" id="regNameInput" required placeholder="Ex: Lucas Gamer" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Usuário *</label>
+                    <input type="text" id="regUserInput" required placeholder="Ex: lucas" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Senha / PIN *</label>
+                    <input type="password" id="regPassInput" required placeholder="Digite uma senha" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 cursor-pointer">
+                    Criar Conta e Começar
+                </button>
+            </form>
+
+            <!-- Login Form -->
+            <form id="loginAccountForm" onsubmit="handleLoginAccount(event)" class="hidden space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Usuário *</label>
+                    <input type="text" id="loginUserInput" required placeholder="Seu usuário" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Senha / PIN *</label>
+                    <input type="password" id="loginPassInput" required placeholder="Sua senha" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 cursor-pointer">
+                    Entrar na Conta
+                </button>
+                <div id="savedAccountsList" class="pt-2 space-y-1.5"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Pesquisar e Adicionar Jogo -->
+    <div id="addGameModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-sheet-mobile bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 overflow-y-auto">
+            <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-400"></i>
+                    <span>Adicionar Jogo</span>
+                </h3>
+                <button onclick="closeAddModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Pesquisa Online de Jogos -->
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold text-slate-300">Pesquisar jogo (puxa capa e média de horas)</label>
+                <div class="flex gap-2">
+                    <input
+                        type="text"
+                        id="onlineGameSearchInput"
+                        oninput="debouncedOnlineSearch()"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();searchOnlineGames();}"
+                        placeholder="Ex: Elden Ring, God of War, Zelda..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                    >
+                    <button type="button" onclick="searchOnlineGames()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0 cursor-pointer">
+                        Buscar
+                    </button>
+                </div>
+                <div id="onlineSearchResults" class="hidden max-h-48 overflow-y-auto rounded-xl bg-slate-950 border border-slate-800 divide-y divide-slate-800/80"></div>
+            </div>
+
+            <!-- Formulário de Adição -->
+            <form onsubmit="handleAddGame(event)" class="space-y-3 pt-1 border-t border-slate-800">
+                <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                    <img id="addCoverPreviewImg" src="" alt="Prévia da Capa" class="w-14 h-20 object-cover rounded-xl bg-slate-900 border border-slate-700 shrink-0">
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-300">Nome do Jogo *</label>
+                        <input
+                            type="text"
+                            id="newGameName"
+                            required
+                            oninput="onManualGameNameInput(this.value)"
+                            placeholder="Digite o nome do jogo"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500"
+                        >
+                        <p id="autoCoverStatusText" class="text-[11px] text-slate-400 truncate">
+                            Capa e horas são buscadas automaticamente
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Plataforma *</label>
+                        <select id="newGamePlatform" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                            <option value="PC">🖥️ PC</option>
+                            <option value="PlayStation">🔵 PlayStation</option>
+                            <option value="Xbox">🟢 Xbox</option>
+                            <option value="Switch 1">🔴 Switch 1</option>
+                            <option value="Switch 2">🔥 Switch 2</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Horas p/ Zerar *</label>
+                        <input type="number" id="newGameHours" min="1" max="999" value="20" required class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
+                        <select id="newGameStatus" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                            <option value="want">📌 Quero Jogar</option>
+                            <option value="playing">🎮 Jogando</option>
+                            <option value="played">✅ Joguei</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nota (0-10)</label>
+                        <input type="number" id="newGameRating" min="0" max="10" step="0.5" placeholder="Opcional" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
+                    Adicionar à Biblioteca
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Editar Horas e Plataforma -->
+    <div id="hoursModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-sheet-mobile bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 overflow-y-auto">
+            <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white truncate pr-2" id="hoursModalTitle">Editar Jogo</h3>
+                <button onclick="closeHoursModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Plataforma</label>
+                    <select id="editPlatformSelect" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        <option value="PC">🖥️ PC</option>
+                        <option value="PlayStation">🔵 PlayStation</option>
+                        <option value="Xbox">🟢 Xbox</option>
+                        <option value="Switch 1">🔴 Switch 1</option>
+                        <option value="Switch 2">🔥 Switch 2</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Horas para Zerar</label>
+                    <input type="number" id="editHoursInput" min="1" max="999" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="closeHoursModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Cancelar</button>
+                <button onclick="saveEditedHours()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Avaliar Jogo (Nota 0 a 10) -->
+    <div id="ratingModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-sheet-mobile bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 overflow-y-auto">
+            <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white truncate pr-2" id="ratingModalTitle">Avaliar Jogo</h3>
+                <button onclick="closeRatingModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-400">Sua Nota</span>
+                    <span id="ratingValueDisplay" class="text-2xl font-extrabold text-amber-400">8.5</span>
+                </div>
+                <input type="range" id="ratingRangeInput" min="0" max="10" step="0.5" value="8.5" oninput="document.getElementById('ratingValueDisplay').textContent = parseFloat(this.value).toFixed(1)" class="w-full accent-indigo-500 cursor-pointer">
+                <div class="grid grid-cols-6 gap-1.5 pt-1">
+                    <button type="button" onclick="setQuickRating(5)" class="py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 cursor-pointer">5.0</button>
+                    <button type="button" onclick="setQuickRating(7)" class="py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 cursor-pointer">7.0</button>
+                    <button type="button" onclick="setQuickRating(8)" class="py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 cursor-pointer">8.0</button>
+                    <button type="button" onclick="setQuickRating(9)" class="py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 cursor-pointer">9.0</button>
+                    <button type="button" onclick="setQuickRating(9.5)" class="py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 cursor-pointer">9.5</button>
+                    <button type="button" onclick="setQuickRating(10)" class="py-1.5 rounded-lg bg-amber-500/20 text-xs font-bold text-amber-300 border border-amber-500/30 cursor-pointer">10</button>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="clearGameRating()" class="px-3 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Limpar</button>
+                <button onclick="saveGameRating()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Salvar Nota</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirmar Exclusão -->
+    <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-sheet-mobile bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto sm:hidden"></div>
+            <div class="space-y-1.5">
+                <h3 class="text-base font-bold text-white">Remover jogo da lista?</h3>
+                <p id="deleteConfirmGameName" class="text-sm text-slate-400">Tem certeza que deseja excluir este jogo?</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Cancelar</button>
+                <button onclick="confirmDeleteGame()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Remover</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Backup e Restauração -->
+    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-sheet-mobile bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 overflow-y-auto">
+            <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="database" class="w-5 h-5 text-indigo-400"></i>
+                    <span>Backup da Biblioteca</span>
+                </h3>
+                <button onclick="closeBackupModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">Exporte sua lista em arquivo JSON para salvar ou transferir entre iPhone, Android e PC.</p>
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="exportBackupJSON()" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Exportar Backup (.JSON)</span>
+                </button>
+                <label class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-2 border border-slate-700 cursor-pointer">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>Importar Backup (.JSON)</span>
+                    <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Instalar como App Nativo (iOS / Android / PC) -->
+    <div id="installAppModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-sheet-mobile ios-glass border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 overflow-y-auto">
+            <div class="w-10 h-1.5 bg-white/25 rounded-full mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-indigo-400"></i>
+                    <span id="installModalTitle">Instalar no Dispositivo</span>
+                </h3>
+                <button onclick="closeInstallAppModal()" class="text-slate-400 hover:text-white p-1.5 rounded-full bg-white/10 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="installModalBody" class="space-y-3 text-xs sm:text-sm text-slate-300"></div>
+            <button id="triggerNativeInstallBtn" onclick="triggerNativePWAInstall()" class="hidden w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg cursor-pointer">
+                Instalar Aplicativo Agora
+            </button>
+            <div class="pt-2 border-t border-white/10 space-y-2">
+                <p class="text-[11px] text-slate-400">
+                    <strong>Por que o arquivo .html direto no iPhone não instala na tela inicial?</strong> O iOS bloqueia "Adicionar à Tela de Início" para arquivos locais (<code class="text-slate-300">file://</code>) abertos pelo app Arquivos. Para instalar como app no iPhone, hospede gratuitamente (1 clique no <strong>Tiiny.host</strong> ou <strong>Netlify Drop</strong>) ou baixe o arquivo abaixo:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="downloadStandaloneHTML()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/20 cursor-pointer">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>Baixar .HTML</span>
+                    </button>
+                    <button type="button" onclick="shareStandaloneHTML()" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-blue-600/20 cursor-pointer">
+                        <i data-lucide="share" class="w-4 h-4"></i>
+                        <span>Enviar / Salvar (iOS)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ÍCONES SVG INTERNOS (FUNCIONA 100% OFFLINE E NO FILE:// DO iOS)
+        // ==========================================
+        const INLINE_ICONS = {
+            "gamepad-2": `<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>`,
+            "user": `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+            "user-plus": `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>`,
+            "user-circle-2": `<path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/>`,
+            "plus": `<path d="M5 12h14M12 5v14"/>`,
+            "plus-circle": `<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>`,
+            "download": `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`,
+            "upload": `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>`,
+            "database": `<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>`,
+            "library": `<path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/>`,
+            "play": `<polygon points="6 3 20 12 6 21 6 3"/>`,
+            "bookmark": `<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>`,
+            "check-circle-2": `<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
+            "star": `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`,
+            "clock": `<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,
+            "search": `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
+            "x": `<path d="M18 6 6 18M6 6l12 12"/>`,
+            "sparkles": `<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>`,
+            "trash-2": `<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
+            "smartphone": `<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>`,
+            "file-down": `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>`,
+            "share": `<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>`
+        };
+
+        function renderInlineIcons() {
+            document.querySelectorAll("[data-lucide]").forEach(el => {
+                const name = el.getAttribute("data-lucide");
+                const paths = INLINE_ICONS[name];
+                if (!paths) return;
+                const cls = el.getAttribute("class") || "w-4 h-4";
+                el.outerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">${paths}</svg>`;
+            });
+        }
+
+        // Storage seguro para funcionar mesmo quando o Safari iOS bloqueia localStorage em file://
+        const memoryStorageFallback = {};
+        function safeStorageGet(key) {
+            try { return window.localStorage.getItem(key); } catch (e) { return memoryStorageFallback[key] ?? null; }
+        }
+        function safeStorageSet(key, value) {
+            try { window.localStorage.setItem(key, value); } catch (e) { memoryStorageFallback[key] = value; }
+        }
+        function safeStorageRemove(key) {
+            try { window.localStorage.removeItem(key); } catch (e) { delete memoryStorageFallback[key]; }
+        }
+
+        // ==========================================
+        // BASE DE DADOS POPULAR (CAPAS + MÉDIA DE HORAS)
+        // ==========================================
+        const POPULAR_GAMES_CATALOG = {
+            "elden ring": { steamId: 1245620, hours: 59, title: "Elden Ring" },
+            "elden ring nightreign": { steamId: 2622380, hours: 20, title: "Elden Ring Nightreign" },
+            "god of war": { steamId: 1593500, hours: 21, title: "God of War" },
+            "god of war ragnarok": { steamId: 2322010, hours: 27, title: "God of War Ragnarök" },
+            "red dead redemption 2": { steamId: 1174180, hours: 50, title: "Red Dead Redemption 2" },
+            "the witcher 3": { steamId: 292030, hours: 52, title: "The Witcher 3: Wild Hunt" },
+            "cyberpunk 2077": { steamId: 1091500, hours: 26, title: "Cyberpunk 2077" },
+            "baldurs gate 3": { steamId: 1086940, hours: 68, title: "Baldur's Gate 3" },
+            "hollow knight": { steamId: 367520, hours: 27, title: "Hollow Knight" },
+            "sekiro": { steamId: 814380, hours: 30, title: "Sekiro: Shadows Die Twice" },
+            "dark souls 3": { steamId: 374320, hours: 32, title: "Dark Souls III" },
+            "dark souls iii": { steamId: 374320, hours: 32, title: "Dark Souls III" },
+            "bloodborne": { steamId: null, hours: 34, title: "Bloodborne" },
+            "ghost of tsushima": { steamId: 2215430, hours: 25, title: "Ghost of Tsushima" },
+            "the last of us": { steamId: 1888930, hours: 15, title: "The Last of Us Part I" },
+            "the last of us part ii": { steamId: 2531310, hours: 24, title: "The Last of Us Part II" },
+            "clair obscur expedition 33": { steamId: 1903340, hours: 30, title: "Clair Obscur: Expedition 33" },
+            "black myth wukong": { steamId: 2358720, hours: 34, title: "Black Myth: Wukong" },
+            "resident evil 4": { steamId: 2050650, hours: 16, title: "Resident Evil 4" },
+            "resident evil 2": { steamId: 883710, hours: 9, title: "Resident Evil 2" },
+            "hades": { steamId: 1145360, hours: 23, title: "Hades" },
+            "hades 2": { steamId: 1145350, hours: 25, title: "Hades II" },
+            "celeste": { steamId: 504230, hours: 8, title: "Celeste" },
+            "cuphead": { steamId: 268910, hours: 11, title: "Cuphead" },
+            "persona 5 royal": { steamId: 1687950, hours: 101, title: "Persona 5 Royal" },
+            "metaphor refantazio": { steamId: 2679460, hours: 65, title: "Metaphor: ReFantazio" },
+            "final fantasy vii rebirth": { steamId: 2909400, hours: 48, title: "Final Fantasy VII Rebirth" },
+            "final fantasy xvi": { steamId: 2515020, hours: 38, title: "Final Fantasy XVI" },
+            "lies of p": { steamId: 1627720, hours: 30, title: "Lies of P" },
+            "silent hill 2": { steamId: 2124490, hours: 16, title: "Silent Hill 2" },
+            "alan wake 2": { steamId: null, hours: 19, title: "Alan Wake 2" },
+            "spider-man": { steamId: 1817070, hours: 17, title: "Marvel's Spider-Man Remastered" },
+            "zelda breath of the wild": { steamId: null, hours: 50, title: "The Legend of Zelda: Breath of the Wild" },
+            "zelda tears of the kingdom": { steamId: null, hours: 58, title: "The Legend of Zelda: Tears of the Kingdom" },
+            "super mario odyssey": { steamId: null, hours: 13, title: "Super Mario Odyssey" },
+            "gta v": { steamId: 271590, hours: 32, title: "Grand Theft Auto V" },
+            "stardew valley": { steamId: 413150, hours: 53, title: "Stardew Valley" },
+            "astro bot": { steamId: null, hours: 11, title: "Astro Bot" },
+            "monster hunter wilds": { steamId: 2246340, hours: 22, title: "Monster Hunter Wilds" },
+            "kingdom come deliverance 2": { steamId: 1771300, hours: 55, title: "Kingdom Come: Deliverance II" },
+            "split fiction": { steamId: 2001120, hours: 13, title: "Split Fiction" }
+        };
+
+        const PLATFORMS = ["PC", "PlayStation", "Xbox", "Switch 1", "Switch 2"];
+        const PLATFORM_STYLES = {
+            "PC": { icon: "🖥️", badge: "bg-slate-800/90 text-slate-200 border-slate-600/60" },
+            "PlayStation": { icon: "🔵", badge: "bg-blue-950/90 text-blue-300 border-blue-500/50" },
+            "Xbox": { icon: "🟢", badge: "bg-emerald-950/90 text-emerald-300 border-emerald-500/50" },
+            "Switch 1": { icon: "🔴", badge: "bg-rose-950/90 text-rose-300 border-rose-500/50" },
+            "Switch 2": { icon: "🔥", badge: "bg-orange-950/90 text-orange-300 border-orange-500/50" }
+        };
+
+        // ==========================================
+        // ESTADO GLOBAL
+        // ==========================================
+        let accounts = [];
+        let currentUser = null;
+        let games = [];
+        let activeStatusFilter = "all";
+        let activePlatformFilter = "all";
+        let selectedPreviewCoverUrl = "";
+        let editingHoursGameId = null;
+        let ratingGameId = null;
+        let deletingGameId = null;
+        let onlineSearchTimeout = null;
+        let autoCoverDebounce = null;
+        let deferredInstallPrompt = null;
+        let toastTimeout = null;
+
+        const ACCOUNTS_KEY = "biblioteca_gamer_accounts_v2";
+        const CURRENT_USER_KEY = "biblioteca_gamer_active_user_v2";
+        const GUEST_GAMES_KEY = "biblioteca_gamer_guest_games_v2";
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toastMessage");
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove("opacity-0", "translate-y-2");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+            }, 2600);
+        }
+
+        // ==========================================
+        // DETECÇÃO DE SISTEMA OPERACIONAL (iOS / Android / PC)
+        // ==========================================
+        function detectOS() {
+            const ua = navigator.userAgent || "";
+            if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+                return "iOS";
+            }
+            if (/Android/i.test(ua)) {
+                return "Android";
+            }
+            return "PC";
+        }
+
+        function applyAdaptiveOSUI() {
+            const os = detectOS();
+            const badge = document.getElementById("osPlatformBadge");
+            const installLabel = document.getElementById("installAppBtnLabel");
+            if (badge) badge.textContent = os;
+            if (installLabel) {
+                installLabel.textContent = os === "iOS" ? "Instalar iOS" : os === "Android" ? "Instalar App" : "App PC";
+            }
+            setupPWAAndAppleIcon();
+        }
+
+        function setupPWAAndAppleIcon() {
+            try {
+                const canvas = document.createElement("canvas");
+                canvas.width = 180;
+                canvas.height = 180;
+                const ctx = canvas.getContext("2d");
+                const grad = ctx.createLinearGradient(0, 0, 180, 180);
+                grad.addColorStop(0, "#3b82f6");
+                grad.addColorStop(0.5, "#6366f1");
+                grad.addColorStop(1, "#9333ea");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 180, 180);
+                ctx.font = "96px sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("🎮", 90, 96);
+                const iconUrl = canvas.toDataURL("image/png");
+                const appleIcon = document.getElementById("appleTouchIcon");
+                if (appleIcon) appleIcon.href = iconUrl;
+
+                const manifest = {
+                    name: "Minha Biblioteca Gamer",
+                    short_name: "Biblioteca",
+                    start_url: ".",
+                    display: "standalone",
+                    background_color: "#070b14",
+                    theme_color: "#070b14",
+                    icons: [{ src: iconUrl, sizes: "180x180", type: "image/png" }]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+                const manifestLink = document.getElementById("pwaManifestLink");
+                if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+            } catch (e) {}
+        }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        // ==========================================
+        // HELPERS VISUAIS & CAPAS
+        // ==========================================
+        function normalizeKey(str) {
+            return (str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9\s-]/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function getSteamCoverUrl(steamId) {
+            return `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${steamId}/library_600x900.jpg`;
+        }
+
+        function getFallbackCoverDataUri(title) {
+            const safeTitle = (title || "Jogo").slice(0, 26).replace(/[<>&'"]/g, "");
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1e1b4b"/>
+                        <stop offset="50%" stop-color="#0f172a"/>
+                        <stop offset="100%" stop-color="#312e81"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="600" fill="url(#g)"/>
+                <text x="200" y="265" font-size="64" text-anchor="middle" fill="#818cf8">🎮</text>
+                <text x="200" y="340" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#f8fafc">${safeTitle}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function handleCoverImageError(img, title, steamId) {
+            if (steamId && !img.dataset.triedHeader) {
+                img.dataset.triedHeader = "1";
+                img.src = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${steamId}/header.jpg`;
+                return;
+            }
+            img.onerror = null;
+            img.src = getFallbackCoverDataUri(title);
+        }
+
+        function lookupCatalogGame(name) {
+            const key = normalizeKey(name);
+            if (POPULAR_GAMES_CATALOG[key]) return POPULAR_GAMES_CATALOG[key];
+            for (const [k, data] of Object.entries(POPULAR_GAMES_CATALOG)) {
+                if (key === k || (key.length >= 5 && k.includes(key))) {
+                    return data;
+                }
+            }
+            return null;
+        }
+
+        function estimateHoursByTitle(name) {
+            const found = lookupCatalogGame(name);
+            if (found) return found.hours;
+            const lower = normalizeKey(name);
+            if (lower.includes("rpg") || lower.includes("final fantasy") || lower.includes("persona") || lower.includes("dragon quest")) return 45;
+            if (lower.includes("souls") || lower.includes("elden") || lower.includes("nioh")) return 35;
+            if (lower.includes("resident evil") || lower.includes("silent hill")) return 14;
+            return 20;
+        }
+
+        async function fetchCoverFromWikipedia(title) {
+            const clean = (title || "").trim();
+            if (!clean) return null;
+            const endpoints = [
+                `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(clean + " video game")}&gsrlimit=5&prop=pageimages|categories&piprop=thumbnail&pithumbsize=500&cllimit=10`,
+                `https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(clean + " jogo")}&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=500`
+            ];
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    const pages = Object.values(data?.query?.pages || {});
+                    for (const page of pages) {
+                        const pTitle = (page.title || "").toLowerCase();
+                        if (pTitle.includes("developer") || pTitle.includes("publisher") || pTitle.includes("studio") || pTitle.includes("film")) continue;
+                        if (page.thumbnail?.source) {
+                            return page.thumbnail.source;
+                        }
+                    }
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        async function resolveGameCoverAutomatically(title) {
+            const catalog = lookupCatalogGame(title);
+            if (catalog?.steamId) {
+                return getSteamCoverUrl(catalog.steamId);
+            }
+            const wikiCover = await fetchCoverFromWikipedia(title);
+            if (wikiCover) return wikiCover;
+            return getFallbackCoverDataUri(title);
+        }
+
+        // ==========================================
+        // CONTAS E PERSISTÊNCIA (INICIA VAZIO)
+        // ==========================================
+        function loadAccountsAndState() {
+            try {
+                accounts = JSON.parse(safeStorageGet(ACCOUNTS_KEY) || "[]");
+                const activeUsername = safeStorageGet(CURRENT_USER_KEY);
+                if (activeUsername) {
+                    currentUser = accounts.find(a => a.username === activeUsername) || null;
+                }
+            } catch (e) {
+                accounts = [];
+                currentUser = null;
+            }
+            loadGamesForCurrentProfile();
+            updateAccountUI();
+            updateStats();
+            renderGames();
+        }
+
+        function loadGamesForCurrentProfile() {
+            try {
+                const storageKey = currentUser ? `biblioteca_gamer_games_${currentUser.username}` : GUEST_GAMES_KEY;
+                const saved = safeStorageGet(storageKey);
+                games = saved ? JSON.parse(saved) : [];
+                if (!Array.isArray(games)) games = [];
+            } catch (e) {
+                games = [];
+            }
+        }
+
+        function saveGames() {
+            const storageKey = currentUser ? `biblioteca_gamer_games_${currentUser.username}` : GUEST_GAMES_KEY;
+            safeStorageSet(storageKey, JSON.stringify(games));
+            updateStats();
+            renderGames();
+        }
+
+        function updateAccountUI() {
+            const nameEl = document.getElementById("headerAccountName");
+            const avatarEl = document.getElementById("headerAccountAvatar");
+            const subtitleEl = document.getElementById("headerUserSubtitle");
+            const welcomeBanner = document.getElementById("accountWelcomeBanner");
+            const activePanel = document.getElementById("activeAccountPanel");
+
+            if (currentUser) {
+                const initial = (currentUser.name || currentUser.username || "G").charAt(0).toUpperCase();
+                nameEl.textContent = currentUser.name;
+                avatarEl.textContent = initial;
+                avatarEl.className = "w-5 h-5 rounded-full bg-indigo-500 text-white flex items-center justify-center text-[11px] font-extrabold shrink-0";
+                subtitleEl.textContent = `Conta de ${currentUser.name} • PC, PS, Xbox & Switch`;
+                if (welcomeBanner) welcomeBanner.classList.add("hidden");
+                if (activePanel) {
+                    activePanel.classList.remove("hidden");
+                    document.getElementById("modalAccountAvatar").textContent = initial;
+                    document.getElementById("modalAccountDisplayName").textContent = currentUser.name;
+                    document.getElementById("modalAccountUsername").textContent = `@${currentUser.username}`;
+                }
+            } else {
+                nameEl.textContent = "Conta";
+                avatarEl.innerHTML = `<i data-lucide="user" class="w-3.5 h-3.5"></i>`;
+                avatarEl.className = "w-5 h-5 rounded-full bg-indigo-500/30 text-indigo-300 flex items-center justify-center text-[11px] font-extrabold shrink-0";
+                subtitleEl.textContent = "Crie sua conta e adicione seus jogos";
+                if (welcomeBanner) welcomeBanner.classList.remove("hidden");
+                if (activePanel) activePanel.classList.add("hidden");
+            }
+            renderSavedAccountsQuickList();
+            renderInlineIcons();
+        }
+
+        function openAccountModal(tab = "register") {
+            switchAccountTab(tab);
+            document.getElementById("accountModal").classList.remove("hidden");
+        }
+
+        function closeAccountModal() {
+            document.getElementById("accountModal").classList.add("hidden");
+        }
+
+        function switchAccountTab(tab) {
+            const regForm = document.getElementById("registerAccountForm");
+            const loginForm = document.getElementById("loginAccountForm");
+            const regBtn = document.getElementById("tabRegisterBtn");
+            const loginBtn = document.getElementById("tabLoginBtn");
+
+            if (tab === "register") {
+                regForm.classList.remove("hidden");
+                loginForm.classList.add("hidden");
+                regBtn.className = "py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer";
+                loginBtn.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer";
+            } else {
+                regForm.classList.add("hidden");
+                loginForm.classList.remove("hidden");
+                loginBtn.className = "py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer";
+                regBtn.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer";
+            }
+        }
+
+        function handleRegisterAccount(e) {
+            e.preventDefault();
+            const name = document.getElementById("regNameInput").value.trim();
+            const username = document.getElementById("regUserInput").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+            const password = document.getElementById("regPassInput").value.trim();
+            if (!name || !username || !password) return;
+
+            if (accounts.some(a => a.username === username)) {
+                showToast("Esse usuário já existe. Escolha outro ou faça login.");
+                return;
+            }
+
+            const newAcc = { name, username, password };
+            accounts.push(newAcc);
+            safeStorageSet(ACCOUNTS_KEY, JSON.stringify(accounts));
+            currentUser = newAcc;
+            safeStorageSet(CURRENT_USER_KEY, username);
+
+            games = [];
+            saveGames();
+            updateAccountUI();
+            closeAccountModal();
+            e.target.reset();
+            showToast(`Conta "${name}" criada! Adicione seus jogos.`);
+        }
+
+        function handleLoginAccount(e) {
+            e.preventDefault();
+            const username = document.getElementById("loginUserInput").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassInput").value.trim();
+            const found = accounts.find(a => a.username === username && a.password === password);
+            if (!found) {
+                showToast("Usuário ou senha incorretos.");
+                return;
+            }
+            currentUser = found;
+            safeStorageSet(CURRENT_USER_KEY, found.username);
+            loadGamesForCurrentProfile();
+            updateAccountUI();
+            updateStats();
+            renderGames();
+            closeAccountModal();
+            e.target.reset();
+            showToast(`Bem-vindo de volta, ${found.name}!`);
+        }
+
+        function logoutAccount() {
+            currentUser = null;
+            safeStorageRemove(CURRENT_USER_KEY);
+            loadGamesForCurrentProfile();
+            updateAccountUI();
+            updateStats();
+            renderGames();
+            closeAccountModal();
+            showToast("Você saiu da conta.");
+        }
+
+        function renderSavedAccountsQuickList() {
+            const container = document.getElementById("savedAccountsList");
+            if (!container) return;
+            if (accounts.length === 0) {
+                container.innerHTML = "";
+                return;
+            }
+            container.innerHTML = `
+                <p class="text-[11px] font-semibold text-slate-400">Contas salvas neste aparelho:</p>
+                <div class="flex flex-wrap gap-1.5">
+                    ${accounts.map(acc => `
+                        <button type="button" onclick="document.getElementById('loginUserInput').value='${acc.username}'" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 cursor-pointer">
+                            @${acc.username}
+                        </button>
+                    `).join("")}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // PESQUISA ONLINE SOMENTE DE JOGOS + CAPA E HORAS AUTOMÁTICAS
+        // ==========================================
+        function debouncedOnlineSearch() {
+            clearTimeout(onlineSearchTimeout);
+            onlineSearchTimeout = setTimeout(searchOnlineGames, 350);
+        }
+
+        async function searchOnlineGames() {
+            const query = document.getElementById("onlineGameSearchInput").value.trim();
+            const resultsBox = document.getElementById("onlineSearchResults");
+            if (query.length < 2) {
+                resultsBox.classList.add("hidden");
+                return;
+            }
+
+            resultsBox.classList.remove("hidden");
+            resultsBox.innerHTML = `<div class="p-3 text-xs text-slate-400 flex items-center gap-2">Buscando jogos e médias de horas...</div>`;
+
+            const normQuery = normalizeKey(query);
+            const matches = [];
+            const seenTitles = new Set();
+
+            for (const [key, item] of Object.entries(POPULAR_GAMES_CATALOG)) {
+                if (key.includes(normQuery) || normQuery.includes(key)) {
+                    const cover = item.steamId ? getSteamCoverUrl(item.steamId) : getFallbackCoverDataUri(item.title);
+                    matches.push({
+                        title: item.title,
+                        hours: item.hours,
+                        steamId: item.steamId,
+                        coverUrl: cover
+                    });
+                    seenTitles.add(normalizeKey(item.title));
+                }
+            }
+
+            try {
+                const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(query + " video game")}&gsrlimit=10&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=2&piprop=thumbnail&pithumbsize=300`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const pages = Object.values(data?.query?.pages || {});
+
+                for (const page of pages) {
+                    const title = (page.title || "").trim();
+                    const extract = (page.extract || "").toLowerCase();
+                    const tLower = title.toLowerCase();
+
+                    const isBlocked =
+                        tLower.includes("(company)") ||
+                        tLower.includes("(developer)") ||
+                        tLower.includes("(publisher)") ||
+                        tLower.includes("(film)") ||
+                        tLower.includes("(tv series)") ||
+                        tLower.includes("(novel)") ||
+                        tLower.includes("(album)") ||
+                        extract.includes("video game developer") ||
+                        extract.includes("video game publisher") ||
+                        extract.includes("software company") ||
+                        extract.includes("is an american film") ||
+                        extract.includes("is a studio album");
+
+                    const isGame =
+                        extract.includes("video game") ||
+                        extract.includes("action role-playing") ||
+                        extract.includes("platform game") ||
+                        extract.includes("first-person shooter") ||
+                        extract.includes("adventure game") ||
+                        extract.includes("developed by");
+
+                    if (isBlocked || !isGame) continue;
+
+                    const normTitle = normalizeKey(title.replace(/\s*\(video game\)/i, ""));
+                    if (seenTitles.has(normTitle)) continue;
+                    seenTitles.add(normTitle);
+
+                    const cleanTitle = title.replace(/\s*\(video game\)/i, "");
+                    const catalogMatch = lookupCatalogGame(cleanTitle);
+                    matches.push({
+                        title: cleanTitle,
+                        hours: catalogMatch ? catalogMatch.hours : estimateHoursByTitle(cleanTitle),
+                        steamId: catalogMatch?.steamId || null,
+                        coverUrl: catalogMatch?.steamId
+                            ? getSteamCoverUrl(catalogMatch.steamId)
+                            : (page.thumbnail?.source || getFallbackCoverDataUri(cleanTitle))
+                    });
+                }
+            } catch (e) {}
+
+            if (matches.length === 0) {
+                resultsBox.innerHTML = `<div class="p-3 text-xs text-slate-400">Nenhum jogo encontrado. Você pode digitar o nome abaixo para adicionar mesmo assim.</div>`;
+                return;
+            }
+
+            resultsBox.innerHTML = matches.slice(0, 8).map(m => `
+                <button type="button" onclick='selectOnlineSearchResult(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="w-full p-2.5 flex items-center gap-3 hover:bg-slate-900 text-left transition-colors cursor-pointer">
+                    <img src="${m.coverUrl}" onerror="handleCoverImageError(this, '${m.title.replace(/'/g, "")}', ${m.steamId || "null"})" class="w-10 h-14 object-cover rounded-lg bg-slate-800 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs sm:text-sm font-bold text-white truncate">${m.title}</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                ⏱️ ${m.hours}h média
+                            </span>
+                        </div>
+                    </div>
+                </button>
+            `).join("");
+        }
+
+        function selectOnlineSearchResult(item) {
+            document.getElementById("newGameName").value = item.title;
+            document.getElementById("newGameHours").value = item.hours || 20;
+            selectedPreviewCoverUrl = item.coverUrl || "";
+            const previewImg = document.getElementById("addCoverPreviewImg");
+            previewImg.src = selectedPreviewCoverUrl || getFallbackCoverDataUri(item.title);
+            document.getElementById("autoCoverStatusText").textContent = `✨ Capa oficial e média de ${item.hours}h carregadas!`;
+            document.getElementById("autoCoverStatusText").className = "text-[11px] text-emerald-400 truncate";
+            document.getElementById("onlineSearchResults").classList.add("hidden");
+        }
+
+        function onManualGameNameInput(val) {
+            const name = val.trim();
+            const previewImg = document.getElementById("addCoverPreviewImg");
+            const statusText = document.getElementById("autoCoverStatusText");
+
+            if (!name) {
+                selectedPreviewCoverUrl = "";
+                previewImg.src = getFallbackCoverDataUri("Novo Jogo");
+                statusText.textContent = "Capa e horas são buscadas automaticamente";
+                statusText.className = "text-[11px] text-slate-400 truncate";
+                return;
+            }
+
+            const estHours = estimateHoursByTitle(name);
+            document.getElementById("newGameHours").value = estHours;
+
+            clearTimeout(autoCoverDebounce);
+            statusText.textContent = "Buscando capa oficial automaticamente...";
+            statusText.className = "text-[11px] text-indigo-300 truncate";
+
+            autoCoverDebounce = setTimeout(async () => {
+                const cover = await resolveGameCoverAutomatically(name);
+                selectedPreviewCoverUrl = cover;
+                previewImg.src = cover;
+                statusText.textContent = `✨ Capa e média (${estHours}h) prontas!`;
+                statusText.className = "text-[11px] text-emerald-400 truncate";
+            }, 400);
+        }
+
+        // ==========================================
+        // MODAIS E AÇÕES DE JOGOS
+        // ==========================================
+        function openAddModal() {
+            document.getElementById("onlineGameSearchInput").value = "";
+            document.getElementById("onlineSearchResults").classList.add("hidden");
+            document.getElementById("newGameName").value = "";
+            document.getElementById("newGameHours").value = "20";
+            document.getElementById("newGameRating").value = "";
+            selectedPreviewCoverUrl = "";
+            document.getElementById("addCoverPreviewImg").src = getFallbackCoverDataUri("Novo Jogo");
+            document.getElementById("autoCoverStatusText").textContent = "Capa e horas são buscadas automaticamente";
+            document.getElementById("autoCoverStatusText").className = "text-[11px] text-slate-400 truncate";
+            document.getElementById("addGameModal").classList.remove("hidden");
+        }
+
+        function closeAddModal() {
+            document.getElementById("addGameModal").classList.add("hidden");
+        }
+
+        async function handleAddGame(e) {
+            e.preventDefault();
+            const name = document.getElementById("newGameName").value.trim();
+            const platform = document.getElementById("newGamePlatform").value;
+            const hours = Math.max(1, parseInt(document.getElementById("newGameHours").value, 10) || 20);
+            const status = document.getElementById("newGameStatus").value;
+            const ratingRaw = document.getElementById("newGameRating").value;
+            const rating = ratingRaw !== "" ? Math.min(10, Math.max(0, parseFloat(ratingRaw))) : null;
+
+            if (!name) return;
+
+            const catalog = lookupCatalogGame(name);
+            let coverUrl = selectedPreviewCoverUrl;
+            if (!coverUrl) {
+                coverUrl = await resolveGameCoverAutomatically(name);
+            }
+
+            const newGame = {
+                id: Date.now(),
+                name,
+                platform,
+                hours,
+                status,
+                rating,
+                steamId: catalog?.steamId || null,
+                coverUrl
+            };
+
+            games.unshift(newGame);
+            saveGames();
+            closeAddModal();
+            showToast(`"${name}" adicionado em ${platform}!`);
+        }
+
+        function toggleGameStatus(id, newStatus) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            game.status = newStatus;
+            saveGames();
+        }
+
+        function cycleGamePlatform(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            const idx = PLATFORMS.indexOf(game.platform);
+            game.platform = PLATFORMS[(idx + 1) % PLATFORMS.length];
+            saveGames();
+            showToast(`${game.name}: ${game.platform}`);
+        }
+
+        function openHoursModal(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            editingHoursGameId = id;
+            document.getElementById("hoursModalTitle").textContent = game.name;
+            document.getElementById("editPlatformSelect").value = game.platform || "PC";
+            document.getElementById("editHoursInput").value = game.hours || 20;
+            document.getElementById("hoursModal").classList.remove("hidden");
+        }
+
+        function closeHoursModal() {
+            document.getElementById("hoursModal").classList.add("hidden");
+            editingHoursGameId = null;
+        }
+
+        function saveEditedHours() {
+            const game = games.find(g => g.id === editingHoursGameId);
+            if (!game) return;
+            game.platform = document.getElementById("editPlatformSelect").value;
+            game.hours = Math.max(1, parseInt(document.getElementById("editHoursInput").value, 10) || 1);
+            saveGames();
+            closeHoursModal();
+            showToast("Plataforma e horas atualizadas!");
+        }
+
+        function openRatingModal(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            ratingGameId = id;
+            const currentRating = game.rating !== null && game.rating !== undefined ? game.rating : 8.5;
+            document.getElementById("ratingModalTitle").textContent = `Avaliar: ${game.name}`;
+            document.getElementById("ratingRangeInput").value = currentRating;
+            document.getElementById("ratingValueDisplay").textContent = parseFloat(currentRating).toFixed(1);
+            document.getElementById("ratingModal").classList.remove("hidden");
+        }
+
+        function closeRatingModal() {
+            document.getElementById("ratingModal").classList.add("hidden");
+            ratingGameId = null;
+        }
+
+        function setQuickRating(val) {
+            document.getElementById("ratingRangeInput").value = val;
+            document.getElementById("ratingValueDisplay").textContent = parseFloat(val).toFixed(1);
+        }
+
+        function saveGameRating() {
+            const game = games.find(g => g.id === ratingGameId);
+            if (!game) return;
+            game.rating = parseFloat(document.getElementById("ratingRangeInput").value);
+            saveGames();
+            closeRatingModal();
+            showToast(`Nota ${game.rating.toFixed(1)} salva!`);
+        }
+
+        function clearGameRating() {
+            const game = games.find(g => g.id === ratingGameId);
+            if (!game) return;
+            game.rating = null;
+            saveGames();
+            closeRatingModal();
+            showToast("Nota removida.");
+        }
+
+        function requestDeleteGame(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            deletingGameId = id;
+            document.getElementById("deleteConfirmGameName").textContent = `Remover "${game.name}" da sua biblioteca?`;
+            document.getElementById("deleteConfirmModal").classList.remove("hidden");
+        }
+
+        function closeDeleteModal() {
+            document.getElementById("deleteConfirmModal").classList.add("hidden");
+            deletingGameId = null;
+        }
+
+        function confirmDeleteGame() {
+            if (deletingGameId === null) return;
+            games = games.filter(g => g.id !== deletingGameId);
+            saveGames();
+            closeDeleteModal();
+            showToast("Jogo removido.");
+        }
+
+        // ==========================================
+        // FILTROS E RENDERIZAÇÃO
+        // ==========================================
+        function setStatusFilter(status) {
+            activeStatusFilter = status;
+            document.querySelectorAll(".status-pill").forEach(btn => {
+                const isActive = btn.dataset.status === status;
+                btn.className = isActive
+                    ? "status-pill ios-press px-3.5 py-2 rounded-full text-xs font-bold bg-indigo-600 text-white border border-indigo-500 shrink-0 cursor-pointer"
+                    : "status-pill ios-press px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer";
+            });
+            document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+                const isActive = btn.dataset.mobileStatus === status;
+                btn.className = isActive
+                    ? "mobile-nav-btn flex flex-col items-center justify-center py-1 text-indigo-400 cursor-pointer"
+                    : "mobile-nav-btn flex flex-col items-center justify-center py-1 text-slate-400 cursor-pointer";
+            });
+            renderGames();
+        }
+
+        function setPlatformFilter(platform) {
+            activePlatformFilter = platform;
+            document.querySelectorAll(".platform-pill").forEach(btn => {
+                const isActive = btn.dataset.platform === platform;
+                btn.className = isActive
+                    ? "platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25 shrink-0 cursor-pointer"
+                    : "platform-pill ios-press px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 shrink-0 cursor-pointer";
+            });
+            renderGames();
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            renderGames();
+        }
+
+        function resetAllFilters() {
+            document.getElementById("searchInput").value = "";
+            setStatusFilter("all");
+            setPlatformFilter("all");
+        }
+
+        function updateStats() {
+            const total = games.length;
+            const playing = games.filter(g => g.status === "playing").length;
+            const want = games.filter(g => g.status === "want").length;
+            const played = games.filter(g => g.status === "played").length;
+
+            const ratedGames = games.filter(g => g.rating !== null && g.rating !== undefined && !isNaN(g.rating));
+            const avgRating = ratedGames.length
+                ? (ratedGames.reduce((acc, g) => acc + Number(g.rating), 0) / ratedGames.length).toFixed(1)
+                : "—";
+
+            const backlogHours = games
+                .filter(g => g.status === "want" || g.status === "playing")
+                .reduce((acc, g) => acc + (Number(g.hours) || 0), 0);
+
+            document.getElementById("statTotal").textContent = total;
+            document.getElementById("statPlaying").textContent = playing;
+            document.getElementById("statWant").textContent = want;
+            document.getElementById("statPlayed").textContent = played;
+            document.getElementById("statAvgRating").textContent = avgRating;
+            document.getElementById("statBacklogHours").textContent = `${backlogHours}h`;
+
+            document.getElementById("pillAllCount").textContent = total;
+            document.getElementById("pillPlayingCount").textContent = playing;
+            document.getElementById("pillWantCount").textContent = want;
+            document.getElementById("pillPlayedCount").textContent = played;
+
+            document.getElementById("platCountPC").textContent = games.filter(g => g.platform === "PC").length;
+            document.getElementById("platCountPS").textContent = games.filter(g => g.platform === "PlayStation").length;
+            document.getElementById("platCountXbox").textContent = games.filter(g => g.platform === "Xbox").length;
+            document.getElementById("platCountSwitch1").textContent = games.filter(g => g.platform === "Switch 1").length;
+            document.getElementById("platCountSwitch2").textContent = games.filter(g => g.platform === "Switch 2").length;
+        }
+
+        function renderGames() {
+            const grid = document.getElementById("gamesGrid");
+            const emptyState = document.getElementById("emptyState");
+            const searchInput = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            const query = normalizeKey(searchInput.value);
+
+            clearBtn.classList.toggle("hidden", !searchInput.value.trim());
+
+            let filtered = games.filter(g => {
+                const matchStatus = activeStatusFilter === "all" || g.status === activeStatusFilter;
+                const matchPlat = activePlatformFilter === "all" || g.platform === activePlatformFilter;
+                const matchQuery = !query || normalizeKey(g.name).includes(query);
+                return matchStatus && matchPlat && matchQuery;
+            });
+
+            const sortMode = document.getElementById("sortSelect").value;
+            if (sortMode === "name_asc") filtered.sort((a, b) => a.name.localeCompare(b.name));
+            if (sortMode === "rating_desc") filtered.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1));
+            if (sortMode === "hours_asc") filtered.sort((a, b) => (a.hours || 0) - (b.hours || 0));
+            if (sortMode === "hours_desc") filtered.sort((a, b) => (b.hours || 0) - (a.hours || 0));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                const hasFilters = activeStatusFilter !== "all" || activePlatformFilter !== "all" || !!query;
+                document.getElementById("resetFiltersEmptyBtn").classList.toggle("hidden", !hasFilters);
+                document.getElementById("emptyStateTitle").textContent = games.length === 0
+                    ? "Sua biblioteca está vazia"
+                    : "Nenhum jogo encontrado neste filtro";
+                renderInlineIcons();
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(game => {
+                const plat = PLATFORM_STYLES[game.platform] || PLATFORM_STYLES["PC"];
+                const coverSrc = game.coverUrl || (game.steamId ? getSteamCoverUrl(game.steamId) : getFallbackCoverDataUri(game.name));
+                const safeTitle = game.name.replace(/'/g, "");
+
+                const playingBtnStyle = game.status === "playing"
+                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50"
+                    : "bg-slate-800/70 text-slate-400 border-slate-700/70 hover:text-white";
+                const wantBtnStyle = game.status === "want"
+                    ? "bg-amber-500/20 text-amber-300 border-amber-500/50"
+                    : "bg-slate-800/70 text-slate-400 border-slate-700/70 hover:text-white";
+                const playedBtnStyle = game.status === "played"
+                    ? "bg-sky-500/20 text-sky-300 border-sky-500/50"
+                    : "bg-slate-800/70 text-slate-400 border-slate-700/70 hover:text-white";
+
+                const ratingBadge = game.rating !== null && game.rating !== undefined
+                    ? `<button onclick="openRatingModal(${game.id})" class="px-2 py-1 rounded-lg bg-amber-500/90 text-slate-950 font-extrabold text-[11px] flex items-center gap-1 shadow cursor-pointer">⭐ ${Number(game.rating).toFixed(1)}</button>`
+                    : `<button onclick="openRatingModal(${game.id})" class="px-2 py-1 rounded-lg bg-slate-950/80 text-slate-300 border border-white/15 font-semibold text-[11px] hover:text-white cursor-pointer">+ Nota</button>`;
+
+                return `
+                    <article class="game-card rounded-2xl bg-slate-900 border border-white/10 overflow-hidden flex flex-col justify-between shadow-lg">
+                        <div class="relative aspect-[2/3] w-full bg-slate-950 overflow-hidden">
+                            <img
+                                src="${coverSrc}"
+                                alt="${safeTitle}"
+                                loading="lazy"
+                                onerror="handleCoverImageError(this, '${safeTitle}', ${game.steamId || "null"})"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="cover-gradient absolute inset-0"></div>
+
+                            <!-- Top Actions -->
+                            <div class="absolute top-2 inset-x-2 flex items-center justify-between gap-1">
+                                ${ratingBadge}
+                                <button onclick="requestDeleteGame(${game.id})" class="p-1.5 rounded-lg bg-slate-950/75 text-slate-300 hover:text-rose-400 border border-white/10 cursor-pointer" title="Remover">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+
+                            <!-- Bottom Info Overlay -->
+                            <div class="absolute bottom-2 inset-x-2.5 space-y-1.5">
+                                <h3 class="text-xs sm:text-sm font-extrabold text-white leading-snug line-clamp-2 drop-shadow">
+                                    ${game.name}
+                                </h3>
+                                <div class="flex items-center justify-between gap-1">
+                                    <button onclick="cycleGamePlatform(${game.id})" class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${plat.badge} truncate cursor-pointer" title="Toque para trocar plataforma">
+                                        ${plat.icon} ${game.platform || "PC"}
+                                    </button>
+                                    <button onclick="openHoursModal(${game.id})" class="px-2 py-0.5 rounded-md bg-slate-950/85 border border-white/15 text-[10px] font-bold text-slate-200 shrink-0 cursor-pointer" title="Editar horas/plataforma">
+                                        ⏱️ ${game.hours}h
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Footer -->
+                        <div class="p-1.5 sm:p-2 bg-slate-900 border-t border-slate-800/80 grid grid-cols-3 gap-1">
+                            <button type="button" onclick="toggleGameStatus(${game.id}, 'playing')" class="py-2 px-1 rounded-xl border text-[10px] sm:text-[11px] font-semibold flex items-center justify-center transition-all active:scale-95 cursor-pointer ${playingBtnStyle}">
+                                <span class="truncate">Jogando</span>
+                            </button>
+                            <button type="button" onclick="toggleGameStatus(${game.id}, 'want')" class="py-2 px-1 rounded-xl border text-[10px] sm:text-[11px] font-semibold flex items-center justify-center transition-all active:scale-95 cursor-pointer ${wantBtnStyle}">
+                                <span class="truncate">Quero</span>
+                            </button>
+                            <button type="button" onclick="toggleGameStatus(${game.id}, 'played')" class="py-2 px-1 rounded-xl border text-[10px] sm:text-[11px] font-semibold flex items-center justify-center transition-all active:scale-95 cursor-pointer ${playedBtnStyle}">
+                                <span class="truncate">Joguei</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            renderInlineIcons();
+        }
+
+        // ==========================================
+        // BACKUP & INSTALAÇÃO
+        // ==========================================
+        function openBackupModal() {
+            document.getElementById("backupModal").classList.remove("hidden");
+        }
+        function closeBackupModal() {
+            document.getElementById("backupModal").classList.add("hidden");
+        }
+        function exportBackupJSON() {
+            const payload = { version: 2, user: currentUser?.username || "guest", games };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `biblioteca-gamer-${payload.user}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Backup exportado!");
+        }
+        function importBackupJSON(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    const importedGames = Array.isArray(parsed) ? parsed : parsed.games;
+                    if (!Array.isArray(importedGames)) throw new Error();
+                    games = importedGames;
+                    saveGames();
+                    closeBackupModal();
+                    showToast(`${games.length} jogos restaurados!`);
+                } catch {
+                    showToast("Arquivo de backup inválido.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function openInstallAppModal() {
+            const os = detectOS();
+            const titleEl = document.getElementById("installModalTitle");
+            const bodyEl = document.getElementById("installModalBody");
+            const nativeBtn = document.getElementById("triggerNativeInstallBtn");
+
+            if (os === "iOS") {
+                titleEl.textContent = "Instalar no iPhone / iPad";
+                bodyEl.innerHTML = `
+                    <p>Para usar em tela cheia como aplicativo nativo no iOS:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-200">
+                        <li>Abra esta página no <strong>Safari</strong>.</li>
+                        <li>Toque no botão <strong>Compartilhar</strong> (ícone de quadrado com seta para cima na barra inferior).</li>
+                        <li>Role e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
+                    </ol>
+                `;
+                nativeBtn.classList.add("hidden");
+            } else if (os === "Android") {
+                titleEl.textContent = "Instalar no Android";
+                bodyEl.innerHTML = `
+                    <p>Instale diretamente na tela inicial do seu Android:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-200">
+                        <li>No <strong>Chrome</strong>, toque no menu <strong>⋮</strong> (três pontinhos no canto superior).</li>
+                        <li>Toque em <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
+                    </ol>
+                `;
+                nativeBtn.classList.toggle("hidden", !deferredInstallPrompt);
+            } else {
+                titleEl.textContent = "Instalar no PC";
+                bodyEl.innerHTML = `
+                    <p>Use como aplicativo dedicado no Windows, Mac ou Linux:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-200">
+                        <li>Clique no ícone de instalação na barra de endereço do <strong>Chrome</strong> ou <strong>Edge</strong>.</li>
+                        <li>Atalhos de teclado: <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">N</kbd> para adicionar jogo e <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">/</kbd> para filtrar.</li>
+                    </ol>
+                `;
+                nativeBtn.classList.toggle("hidden", !deferredInstallPrompt);
+            }
+            document.getElementById("installAppModal").classList.remove("hidden");
+        }
+
+        function closeInstallAppModal() {
+            document.getElementById("installAppModal").classList.add("hidden");
+        }
+
+        async function triggerNativePWAInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            closeInstallAppModal();
+        }
+
+        function downloadStandaloneHTML() {
+            const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Biblioteca-Gamer.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Arquivo Biblioteca-Gamer.html baixado!");
+        }
+
+        async function shareStandaloneHTML() {
+            try {
+                const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const file = new File([fullHtml], "Biblioteca-Gamer.html", { type: "text/html" });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: "Biblioteca Gamer"
+                    });
+                    return;
+                }
+            } catch (e) {}
+            downloadStandaloneHTML();
+        }
+
+        // Atalhos de Teclado no PC
+        document.addEventListener("keydown", (e) => {
+            const tag = document.activeElement?.tagName;
+            if (e.key === "Escape") {
+                closeAddModal();
+                closeAccountModal();
+                closeHoursModal();
+                closeRatingModal();
+                closeDeleteModal();
+                closeBackupModal();
+                closeInstallAppModal();
+                return;
+            }
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            if (e.key.toLowerCase() === "n") {
+                e.preventDefault();
+                openAddModal();
+            } else if (e.key === "/") {
+                e.preventDefault();
+                document.getElementById("searchInput").focus();
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            applyAdaptiveOSUI();
+            loadAccountsAndState();
+            renderInlineIcons();
+        });
+    </script>
+</body>
+</html>
